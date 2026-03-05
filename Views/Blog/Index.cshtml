@@ -1,0 +1,32 @@
+﻿@model List<BlogApp.Models.Blog>
+
+<h2>Blog List</h2>
+
+<a asp-action="Create" class="btn btn-primary">Create New Blog</a>
+
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Content</td>
+            <td>@item.CreatedDate</td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>
+
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
